@@ -194,33 +194,20 @@ function renderModals() {
     </ul>
     <p class="legal-line">${esc(cfg.legalDisclaimer)}</p>`;
 
-  const p = cfg.plannedLifetimePricing;
   dom.pricingModalBody.innerHTML = `
-    <p><strong>Claim1500 Free Preview:</strong> Full offline 837P parsing, Mode A red-form overlay PDF, Mode B full digital PDF, millimeter printer calibration, and SNIP pre-checks are open now at $0. One-time lifetime license checkout is opening soon.</p>
-    <div class="plan-grid">
-      <div class="plan-box">
-        <strong>Solo Lifetime</strong>
-        <div class="plan-price">$${p.soloLifetimeUsd.toFixed(2)}</div>
-        <span class="sub-note">One-time payment · No subscription</span>
-        <ul class="plan-list">
-          <li>Unlimited offline 837P &rarr; CMS-1500 PDFs</li>
-          <li>Mode A red-form overlay + Mode B full form</li>
-          <li>Millimeter X/Y calibration &amp; SNIP scrubber</li>
-        </ul>
-      </div>
-      <div class="plan-box is-featured">
-        <strong>Clinic Lifetime</strong>
-        <div class="plan-price">$${p.clinicLifetimeUsd.toFixed(2)}</div>
-        <span class="sub-note">One-time payment · Multi-workstation</span>
-        <ul class="plan-list">
-          <li>Batch multi-file 837P conversion &amp; splitting</li>
-          <li>Clean-claim .837 splitter &amp; Audit CSV</li>
-          <li>Multi-desk clinic workstation license</li>
-        </ul>
-      </div>
+    <p><strong>Claim1500 Free Preview ($0):</strong> Full offline 837P parsing, Mode A red-form overlay PDF, Mode B full digital PDF, millimeter printer calibration, and SNIP pre-checks are open now inside your browser.</p>
+    <div class="plan-box is-featured">
+      <strong>Free Preview — Active Now</strong>
+      <div class="plan-price">$0</div>
+      <span class="sub-note">100% browser-local · No account · No payment required</span>
+      <ul class="plan-list">
+        <li>Unlimited offline X12 837P &rarr; CMS-1500 (02/12) vector PDFs</li>
+        <li>Mode A red-form overlay + Mode B full digital form &amp; millimeter X/Y shift</li>
+        <li>SNIP Level 1&ndash;3 scrubber, clean-claim .837 splitter &amp; Audit CSV</li>
+      </ul>
     </div>
-    <button class="btn-primary" type="button" disabled>Free Preview Open Now · One-Time Lifetime Checkout Opening Soon</button>
-    <p class="sub-note">${esc(p.competitorAnchorNote || '')} Support: ${esc(cfg.supportEmail)}</p>`;
+    <button class="btn-primary" data-close="pricingModal" type="button">Continue in Free Preview ($0)</button>
+    <p class="sub-note">Paid checkout is disabled during Free Preview — zero payment links or charges apply. Support: ${esc(cfg.supportEmail)}</p>`;
 }
 
 function adjustOffset(axis, delta) {

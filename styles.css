@@ -141,7 +141,7 @@ button:disabled { opacity: 0.48; cursor: not-allowed; }
 .stepper { display: inline-flex; align-items: center; gap: 4px; background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
 .axis-tag { font-family: var(--mono); font-size: 12px; font-weight: 800; padding: 0 6px; color: var(--muted); }
 .offset-input {
-  width: 62px; min-height: 40px; border: none; text-align: center;
+  width: 62px; min-height: 44px; border: none; text-align: center;
   font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); background: transparent;
 }
 
