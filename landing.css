@@ -1,0 +1,46 @@
+/* Shared styles for Claim1500 SEO landing guides */
+.guide-shell { max-width: 1080px; margin: 0 auto; padding-bottom: 32px; }
+.guide-shell .topbar { border-radius: 0 0 12px 12px; }
+.topbar-nav-link {
+  min-height: 44px; padding: 8px 14px; border-radius: 8px;
+  background: var(--crimson); color: #ffffff; font-size: 13px; font-weight: 700;
+  text-decoration: none; display: inline-flex; align-items: center;
+}
+.topbar-nav-link:hover { background: var(--crimson-dark); }
+
+.guide-hero, .guide-section {
+  background: var(--surface); border: 1px solid var(--border-soft);
+  border-radius: 12px; padding: 22px 20px; margin: 16px 14px 0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.guide-kicker {
+  display: inline-block; background: var(--crimson-bg); color: var(--crimson);
+  border: 1px solid var(--crimson-border); border-radius: 999px;
+  padding: 4px 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px;
+}
+.guide-hero h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; }
+.guide-lead { margin: 0 0 16px; font-size: 15px; color: var(--muted); }
+.guide-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.guide-btn-primary, .guide-btn-outline {
+  min-height: 44px; padding: 10px 16px; border-radius: 8px;
+  font-size: 14px; font-weight: 700; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.guide-btn-primary { background: var(--crimson); color: #ffffff; }
+.guide-btn-primary:hover { background: var(--crimson-dark); }
+.guide-btn-outline { background: #ffffff; color: var(--ink); border: 1px solid var(--border); }
+.guide-btn-outline:hover { background: var(--surface-alt); }
+
+.guide-section h2 { margin: 0 0 12px; font-size: 18px; }
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.guide-card { background: var(--surface-alt); border: 1px solid var(--border-soft); border-radius: 10px; padding: 14px; }
+.guide-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--ink); }
+.guide-card p { margin: 0; font-size: 13px; color: var(--muted); }
+.guide-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.guide-shell .guides-strip { margin: 16px 14px 0; }
+
+@media (max-width: 780px) {
+  .guide-grid { grid-template-columns: 1fr; }
+  .guide-hero h1 { font-size: 21px; }
+  .guide-cta-row a { width: 100%; }
+}

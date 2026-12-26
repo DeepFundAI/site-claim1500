@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Claim1500 — 100% Offline X12 837P to CMS-1500 (02/12) Vector PDF &amp; SNIP Scrubber</title>
+  <link rel="canonical" href="https://claim1500.deepfundai.com/">
+  <meta name="description" content="Convert ANSI X12 837P claim files into exact 8.5x11 CMS-1500 (02/12) vector PDFs (red-form overlay or full digital form) with millimeter printer calibration and SNIP Level 1-3 pre-submission checks locally in browser RAM.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Crect x='7' y='6' width='18' height='20' rx='2' fill='none' stroke='%23e11d48' stroke-width='2.5'/%3E%3Cpath d='M11 13h10M11 17h10M11 21h6' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">15</span>
+        <div class="brand-text">
+          <span class="brand-name">Claim1500</span>
+          <span class="brand-sub">Offline 837P &rarr; CMS-1500 PDF &amp; SNIP Workbench</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="offlineProofBtn" class="lock-pill" type="button">
+          <span class="lock-dot" aria-hidden="true"></span>
+          <span>Offline Locked · connect-src 'none'</span>
+        </button>
+        <button id="pricingBtn" class="btn-outline" type="button">Lifetime $29.00</button>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <section class="intake-panel" aria-label="X12 837P Intake and Synthetic Samples">
+        <div class="intake-head">
+          <div>
+            <h1>Offline X12 837P to CMS-1500 (02/12) Vector PDF</h1>
+            <p class="subtitle">Zero upload, zero cookies, pure JS 8.5&times;11 vector PDF. Print directly onto pre-printed red CMS-1500 paper with millimeter X/Y alignment or export full digital forms, with SNIP Level 1&ndash;3 pre-checks in RAM.</p>
+          </div>
+          <span class="zero-phi-badge">100% Synthetic Zero-PHI Demo Ready</span>
+        </div>
+
+        <div id="dropZone" class="drop-zone" role="region" aria-label="Drop X12 837P files">
+          <input id="fileInput" type="file" multiple accept=".837,.edi,.x12,.txt,.clp" hidden>
+          <div class="drop-copy">
+            <strong>Drop one or more <code>.837</code> / <code>.edi</code> professional claim files here</strong>
+            <span>Processed strictly inside browser memory — <code>connect-src 'none'</code> blocks every outbound network request.</span>
+          </div>
+          <div class="drop-actions">
+            <button id="browseBtn" class="btn-primary" type="button">Choose 837P Files</button>
+            <button id="clearBtn" class="btn-ghost" type="button">Clear Workspace</button>
+          </div>
+        </div>
+
+        <div class="sample-bar">
+          <span class="sample-label">Load 100% Synthetic Zero-PHI Samples:</span>
+          <div id="sampleButtons" class="sample-buttons"></div>
+          <button id="loadAllSamplesBtn" class="btn-sample btn-sample-all" type="button">Load All 3 (Batch)</button>
+        </div>
+
+        <div id="fileChips" class="file-chips" hidden></div>
+      </section>
+
+      <section id="alertsContainer" class="alerts-stack" hidden aria-live="polite"></section>
+
+      <section id="emptyState" class="empty-card" hidden>
+        <h2>Workspace Cleared — Ready for Local X12 837P Files</h2>
+        <p>Drop local <code>.837</code> professional claim files above or click any synthetic zero-PHI sample to inspect CMS-1500 pagination, millimeter red-form calibration, and SNIP pre-submission checks.</p>
+      </section>
+
+      <section id="summarySection" class="reconcile-section">
+        <div id="summaryBanner" class="reconcile-banner"></div>
+        <div id="kpiGrid" class="kpi-grid"></div>
+
+        <div class="calibration-bar" aria-label="CMS-1500 PDF Mode and Millimeter Alignment">
+          <div class="mode-switch">
+            <span class="ctrl-label">PDF Output Mode:</span>
+            <button id="modeFullBtn" class="btn-mini is-active" type="button" aria-pressed="true">Mode B · Full Form + Data</button>
+            <button id="modeOverlayBtn" class="btn-mini" type="button" aria-pressed="false">Mode A · Red Form Overlay</button>
+          </div>
+          <div class="offset-controls">
+            <span class="ctrl-label">Printer Shift (mm):</span>
+            <div class="stepper">
+              <span class="axis-tag">X</span>
+              <button class="step-btn" data-axis="x" data-offset-step="-0.5" type="button" aria-label="Shift X left 0.5mm">&minus;</button>
+              <input id="offsetXInput" class="offset-input" type="number" min="-5" max="5" step="0.5" value="0.0" aria-label="X offset in millimeters">
+              <button class="step-btn" data-axis="x" data-offset-step="0.5" type="button" aria-label="Shift X right 0.5mm">+</button>
+            </div>
+            <div class="stepper">
+              <span class="axis-tag">Y</span>
+              <button class="step-btn" data-axis="y" data-offset-step="-0.5" type="button" aria-label="Shift Y up 0.5mm">&minus;</button>
+              <input id="offsetYInput" class="offset-input" type="number" min="-5" max="5" step="0.5" value="0.0" aria-label="Y offset in millimeters">
+              <button class="step-btn" data-axis="y" data-offset-step="0.5" type="button" aria-label="Shift Y down 0.5mm">+</button>
+            </div>
+            <button id="offsetResetBtn" class="btn-mini" type="button">Reset 0.0mm</button>
+          </div>
+        </div>
+
+        <div class="export-bar">
+          <div class="export-buttons">
+            <button id="exportBatchPdfBtn" class="btn-primary" type="button">Download All CMS-1500 PDF</button>
+            <button id="exportCalibPdfBtn" class="btn-secondary" type="button">Calibration Crosshair PDF</button>
+            <button id="exportClean837Btn" class="btn-outline" type="button">Export Clean Claims (.837)</button>
+            <button id="exportCsvBtn" class="btn-outline" type="button">Download Audit CSV</button>
+          </div>
+          <span class="export-meta">Pure Vector %PDF-1.4 (612&times;792 pt) · Print at 100% Actual Size</span>
+        </div>
+      </section>
+
+      <section id="workbenchSection" class="workbench-section">
+        <div class="tabs-bar" role="tablist" aria-label="Claim1500 Views">
+          <button class="tab-btn is-active" data-tab="preview" role="tab" aria-selected="true" type="button">CMS-1500 Preview</button>
+          <button class="tab-btn" data-tab="snip" role="tab" aria-selected="false" type="button">SNIP Scrubber</button>
+          <button class="tab-btn" data-tab="claims" role="tab" aria-selected="false" type="button">Claims &amp; Split .837</button>
+        </div>
+
+        <div id="panelPreview" class="tab-panel" role="tabpanel"></div>
+        <div id="panelSnip" class="tab-panel" role="tabpanel" hidden></div>
+        <div id="panelClaims" class="tab-panel" role="tabpanel" hidden></div>
+      </section>
+
+      <nav class="guides-strip" aria-label="Claim1500 Offline Guides">
+        <span class="guides-label">Offline 837P &amp; CMS-1500 Guides:</span>
+        <a href="./edi-837p-to-cms-1500-pdf/">837P &rarr; CMS-1500 PDF</a>
+        <a href="./cms-1500-red-form-printer-alignment/">Red-Form Millimeter Alignment</a>
+        <a href="./edi-837p-claim-scrubber-validator/">SNIP Level 1&ndash;3 Scrubber Rules</a>
+        <a href="./hipaa-offline-837p-viewer/">HIPAA Zero-Upload Proof</a>
+        <a href="https://clear835.deepfundai.com/" rel="noopener noreferrer">Clear835 (835 ERA &amp; PLB Audit)</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <p class="legal-line">100% Client-Side Generic X12 837P Format Converter · Zero Upload · Not a HIPAA Business Associate / No BAA, Clearinghouse Submission, or Medical/Legal Advice.</p>
+      <p class="footer-meta">Claim1500 Free Preview · Sister Tool: <a href="https://clear835.deepfundai.com/" rel="noopener noreferrer">Clear835 835 ERA Reconciler</a> · Contact: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a> · Zero Cookies · Zero Telemetry</p>
+    </footer>
+  </div>
+
+  <div id="offlineModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="offlineModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="offlineModalTitle">Offline Security Proof (Zero-Upload Architecture)</h2>
+        <button class="modal-close" data-close="offlineModal" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="offlineModalBody"></div>
+    </div>
+  </div>
+
+  <div id="pricingModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pricingModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="pricingModalTitle">Claim1500 Lifetime License (Free Preview)</h2>
+        <button class="modal-close" data-close="pricingModal" type="button" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="pricingModalBody"></div>
+    </div>
+  </div>
+
+  <script src="./checkout-config.js"></script>
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

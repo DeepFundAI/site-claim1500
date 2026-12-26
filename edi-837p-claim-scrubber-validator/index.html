@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Offline EDI 837P Claim Scrubber &amp; SNIP Level 1–3 Validator — Claim1500</title>
+  <link rel="canonical" href="https://claim1500.deepfundai.com/edi-837p-claim-scrubber-validator/">
+  <meta name="description" content="Catch 837P clearinghouse rejections before submission: CMS 80840 NPI Luhn check digits, exact-cent CLM02 vs Sum(SV102) balancing, ICD-10 diagnosis pointers, and clean-claim .837 splitting.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Crect x='7' y='6' width='18' height='20' rx='2' fill='none' stroke='%23e11d48' stroke-width='2.5'/%3E%3Cpath d='M11 13h10M11 17h10M11 21h6' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../landing.css">
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">15</span>
+        <div class="brand-text">
+          <span class="brand-name">Claim1500</span>
+          <span class="brand-sub">Offline SNIP Level 1&ndash;3 Claim Scrubber</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="topbar-nav-link" href="../?sample=snip-errors-batch&amp;tab=snip">Open SNIP Scrubber &rarr;</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="guide-hero">
+        <span class="guide-kicker">SNIP Level 1–3 Pre-Check · Zero Cloud Upload</span>
+        <h1>Scrub X12 837P Batches Offline Before Clearinghouse Submission</h1>
+        <p class="guide-lead">One mistyped NPI digit or a <code>$15.00</code> line-item balance mismatch can reject an entire 837P batch at the clearinghouse front door. Claim1500 runs deterministic SNIP Level 1–3 edits in browser RAM and lets you split out clean claims into a compliant <code>.837</code> file immediately.</p>
+        <div class="guide-cta-row">
+          <a class="guide-btn-primary" href="../?sample=snip-errors-batch&amp;tab=snip">Inspect Live SNIP Error Batch</a>
+          <a class="guide-btn-outline" href="../?sample=all&amp;tab=claims">Load All 3 Samples &amp; Split Clean .837</a>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>Deterministic Edits Verified on Every Claim</h2>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>CMS 80840 NPI Luhn Check</h3>
+            <p>Validates 10-digit Billing (<code>2010AA</code>), Rendering (<code>2310B</code>), and Service Facility (<code>2310C</code>) NPIs against the official ISO 80840 Luhn mod-10 formula.</p>
+          </article>
+          <article class="guide-card">
+            <h3>Exact-Cent CLM02 Balance</h3>
+            <p>Computes <code>CLM02 === Sum(SV102)</code> using strict integer cents so even a <code>$0.01</code> rounding mismatch is flagged with the exact variance.</p>
+          </article>
+          <article class="guide-card">
+            <h3>ICD-10 Pointer &amp; POS Integrity</h3>
+            <p>Checks every <code>SV107</code> pointer against declared <code>2300 HI</code> slots (A–L), validates CMS 2-digit Place of Service codes, and flags reversed or invalid calendar dates.</p>
+          </article>
+        </div>
+      </section>
+
+      <nav class="guides-strip" aria-label="Related Claim1500 Guides">
+        <span class="guides-label">More Offline 837P Guides:</span>
+        <a href="../">Claim1500 Workbench</a>
+        <a href="../edi-837p-to-cms-1500-pdf/">837P &rarr; CMS-1500 PDF</a>
+        <a href="../cms-1500-red-form-printer-alignment/">Red-Form Millimeter Alignment</a>
+        <a href="../hipaa-offline-837p-viewer/">HIPAA Zero-Upload Proof</a>
+        <a href="https://clear835.deepfundai.com/" rel="noopener noreferrer">Clear835 (835 ERA Reconciler)</a>
+      </nav>
+    </main>
+
+    <footer class="site-footer">
+      <p class="legal-line">100% Client-Side Generic X12 837P Format Converter · Zero Upload · Not a HIPAA Business Associate / No BAA, Clearinghouse Submission, or Medical/Legal Advice.</p>
+      <p class="footer-meta">Claim1500 Free Preview · Contact: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a> · Zero Cookies · Zero Telemetry</p>
+    </footer>
+  </div>
+</body>
+</html>
